@@ -2,7 +2,7 @@ import { useState } from 'react';
 import BoardList from './BoardList.jsx';
 import './Boards.css';
 
-const BoardsSection = () => {
+const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
   // Temporary mock data
   const [boardsData] = useState([
     {
@@ -26,7 +26,24 @@ const BoardsSection = () => {
     <section className="boards-section">
       <h2>Boards</h2>
 
-      <BoardList boardsData={boardsData} />
+      <BoardList
+        boardsData={boardsData}
+        selectedBoard={selectedBoard}
+        onBoardSelect={onBoardSelect}
+      />
+
+      <div className="selected-board">
+        <h2>Selected Board</h2>
+
+        {selectedBoard ? (
+          <div>
+            <h3>{selectedBoard.title}</h3>
+            <p>Created by {selectedBoard.owner}</p>
+          </div>
+        ) : (
+          <p>No board selected</p>
+        )}
+      </div>
     </section>
   );
 };
