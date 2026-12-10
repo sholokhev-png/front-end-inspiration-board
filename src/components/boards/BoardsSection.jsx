@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import BoardList from './BoardList.jsx';
+import NewBoardForm from './NewBoardForm.jsx';
 import './Boards.css';
 
 const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
   // Temporary mock data
-  const [boardsData] = useState([
+  const [boardsData, setBoardsData] = useState([
     {
       board_id: 1,
       title: 'Daily Inspiration',
@@ -21,6 +22,17 @@ const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
       owner: 'Sarah',
     },
   ]);
+
+  // Create a new board
+  const createNewBoard = (title, owner) => {
+    const newBoard = {
+      board_id: Date.now(),
+      title: title,
+      owner: owner,
+    };
+
+    setBoardsData([...boardsData, newBoard]);
+  };
 
   return (
     <section className="boards-section">
@@ -44,6 +56,8 @@ const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
           <p>No board selected</p>
         )}
       </div>
+
+      <NewBoardForm createNewBoard={createNewBoard} />
     </section>
   );
 };
